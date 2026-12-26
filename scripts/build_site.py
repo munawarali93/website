@@ -69,7 +69,7 @@ def shell(filename, title, description, content, cls=''):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{e(description)}">
   <meta name="author" content="Munawar Ali">
-  <meta name="theme-color" content="#692a38">
+  <meta name="theme-color" content="#193780">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{e(document_title)}">
   <meta property="og:description" content="{e(description)}">
@@ -103,7 +103,7 @@ def shell(filename, title, description, content, cls=''):
 
 def home():
     interests = ''.join(f'<div><h3>{e(i["title"])}</h3><p>{e(i["text"])}</p></div>' for i in D['interests'])
-    selected = ''.join(paper(p) for p in D['papers'][1:4])
+    selected = ''.join(paper(p) for p in D['papers'] if p['type'] == 'Preprint')
     body = f'''
     <section class="profile-hero" aria-labelledby="profile-name">
       <div class="profile-copy"><p class="eyebrow">Probability · Analysis · Learning</p>
@@ -118,33 +118,40 @@ def home():
     </section>
     <section class="split-section" id="about" aria-labelledby="about-heading">
       <div><p class="eyebrow">A brief introduction</p><h2 id="about-heading">About me</h2></div>
-      <div class="prose"><p>I am a PhD candidate in Financial Mathematics at Florida State University, working with Dr. Qi Feng. My research sits at the intersection of stochastic analysis, rough path theory, and machine learning, with an emphasis on signature methods for irregular data and stochastic dynamics.</p>
+      <div class="prose"><p>I am a PhD candidate in Financial Mathematics at Florida State University, working with Dr. Qi Feng. I expect to complete my PhD in July 2027. My research sits at the intersection of stochastic analysis, rough path theory, and machine learning, with an emphasis on signature methods for irregular data and stochastic dynamics.</p>
       <p>I am also a Lecturer in Mathematics at {e(D['lectureship'])}, currently on study leave. Before joining FSU, I completed my MS in Mathematics at Sukkur IBA University and my BSc and MSc at Shah Abdul Latif University, Khairpur.</p>
-      <p>At FSU, I teach calculus and have supported courses in linear algebra and differential equations. I enjoy the connections between abstract mathematics, computation, and applications.</p></div>
+      <p>At FSU, I teach calculus and have supported courses in linear algebra and differential equations. I also <a href="teaching.html#service">mentor undergraduates</a> in the Directed Reading Program and co-organize a graduate student seminar. I enjoy the connections between abstract mathematics, computation, and applications.</p></div>
     </section>
     <section class="research-themes" aria-labelledby="interests-heading"><div class="section-heading"><h2 id="interests-heading">Research interests</h2><span class="section-note">Theory & applications</span></div><div class="interest-grid">{interests}</div></section>
     <section class="selected-research" aria-labelledby="selected-heading"><div class="section-heading"><h2 id="selected-heading">Selected research</h2><a class="text-link" href="publications.html">All publications <span aria-hidden="true">→</span></a></div>{selected}</section>
     <div class="home-bottom"><section><p class="eyebrow">Teaching at FSU</p><h2>In the classroom</h2><p>Calculus, linear algebra, and differential equations.</p><a class="text-link" href="teaching.html">Teaching history <span aria-hidden="true">→</span></a></section>
-    <section><p class="eyebrow">Academic recognition</p><h2>Honors & support</h2><p>Fulbright–HEC Scholar and recipient of FSU graduate fellowships and awards.</p><a class="text-link" href="awards.html">Honors and awards <span aria-hidden="true">→</span></a></section></div>
+    <section><p class="eyebrow">Academic recognition</p><h2>Honors & support</h2><p>Fulbright–HEC Scholar and recipient of FSU graduate fellowships, awards, and <a href="grants.html">AMS travel grants</a> for ICM 2026 and JMM 2027.</p><a class="text-link" href="awards.html">Honors and awards <span aria-hidden="true">→</span></a></section></div>
     '''
     shell('index.html', 'About', 'Munawar Ali is a PhD candidate in Financial Mathematics at Florida State University, researching stochastic analysis, rough paths, signatures, and machine learning.', body, 'home-page')
 
 
 def publications():
-    body = intro('Publications', 'Working papers, preprints, and journal articles on stochastic analysis, signatures, and mathematical finance.', 'Research', '<nav class="page-index" aria-label="Publication sections"><a href="#working">Working papers</a><a href="#preprints">Preprints</a><a href="#journals">Journal articles</a><a href="#theses">Theses</a></nav>')
+    groups = []
     for title, key, kind in [('Working papers', 'working', 'Working paper'), ('Preprints', 'preprints', 'Preprint'), ('Journal articles', 'journals', 'Journal article')]:
-        body += section(title, ''.join(paper(p, summary=True) for p in D['papers'] if p['type'] == kind), key)
-    body += section('Theses', records([
-        {'date':'2022–present', 'title':'PhD thesis', 'place':'Florida State University', 'detail':'In progress · Advisor: Dr. Qi Feng'},
-        {'date':'2018–2020', 'title':'Modeling Credit Risk Driven by Mixed Fractional Brownian Motion', 'place':'Master’s thesis · Sukkur IBA University', 'detail':''}
-    ]), 'theses')
+        papers = ''.join(paper(p, summary=True) for p in D['papers'] if p['type'] == kind)
+        if papers:
+            groups.append((title, key, papers))
+    groups.append(('Theses', 'theses', records(D['theses'])))
+    links = ''.join(link('#' + key, title) for title, key, _ in groups)
+    nav = f'<nav class="page-index" aria-label="Publication sections">{links}</nav>'
+    body = intro('Publications', 'Research on stochastic analysis, signatures, and mathematical finance.', 'Research', nav)
+    # Keep links to the former working-paper section pointing at the new preprint.
+    if groups[0][1] == 'preprints':
+        body += '<div id="working"></div>'
+    body += ''.join(section(title, content, key) for title, key, content in groups)
     shell('publications.html', 'Publications', 'Publications and preprints by Munawar Ali on branched signatures, stochastic dynamics, and mathematical finance.', body)
 
 
 def teaching():
     rows = ''.join(f'<tr><th scope="row">{e(c["term"])}</th><td><span class="course-code">{e(c["code"])}</span>{e(c["title"])}</td><td>{e(c["role"])}</td></tr>' for c in D['courses'])
     body = intro('Teaching', 'Undergraduate mathematics teaching in the United States and Pakistan.', 'In the classroom')
-    body += section('Florida State University', '<p class="section-description">Graduate Teaching Assistant, Grader, and Instructor of Record · August 2023–present</p><div class="table-wrap" role="region" aria-label="FSU teaching history" tabindex="0"><table><caption>Courses and teaching roles</caption><thead><tr><th scope="col">Term</th><th scope="col">Course</th><th scope="col">Role</th></tr></thead><tbody>'+rows+'</tbody></table></div>', 'fsu')
+    body += section('Florida State University', '<p class="section-description">Graduate Teaching Assistant, Grader, and Instructor of Record · August 2023–present</p><p class="prose">As instructor of record, I prepare and deliver lectures, develop course materials, write and grade assessments, and hold office hours. As a grader, I review written solutions and give students feedback using consistent criteria.</p><div class="table-wrap" role="region" aria-label="FSU teaching history" tabindex="0"><table><caption>Courses and teaching roles</caption><thead><tr><th scope="col">Term</th><th scope="col">Course</th><th scope="col">Role</th></tr></thead><tbody>'+rows+'</tbody></table></div>', 'fsu')
+    body += section('Mentoring & academic service', records(D['service']), 'service')
     body += section('Lectureships', records(D['appointments'][1:]), 'lectureships')
     body += '<aside class="contact-note"><h2>For students</h2><p>For course-related questions, contact me at <a href="mailto:ma22bm@fsu.edu">ma22bm@fsu.edu</a>. My office is LOV-303.</p></aside>'
     shell('teaching.html', 'Teaching', 'Munawar Ali’s teaching experience in calculus, linear algebra, differential equations, and applied mathematics.', body)
@@ -155,22 +162,20 @@ def listing(filename, title, description, label, items, extra='', title_links=Fa
 
 
 def cv():
-    body = intro('Curriculum vitae', 'Munawar Ali · Department of Mathematics, Florida State University', 'Academic record', '<div class="cv-tools"><button class="button print-button" type="button" hidden>Print / save as PDF <span aria-hidden="true">↗</span></button><span>Updated October 2026</span></div>')
+    body = intro('Curriculum vitae', 'Munawar Ali · Department of Mathematics, Florida State University', 'Academic record', f'<div class="cv-tools"><button class="button print-button" type="button" hidden>Print / save as PDF <span aria-hidden="true">↗</span></button><span>Updated {e(D["updated"])}</span></div>')
     body += '<div class="cv-contact"><a href="mailto:ma22bm@fsu.edu">ma22bm@fsu.edu</a> · Office LOV-303 · Tallahassee, Florida</div>'
     body += section('Education', records(D['education']), 'education')
-    body += section('Research interests', '<p class="prose">'+e('; '.join(i['text'].rstrip('.') for i in D['interests']))+'.</p>', 'research')
+    body += section('Research interests', '<p class="prose">'+e(' '.join(i['text'] for i in D['interests']))+'</p>', 'research')
     body += section('Academic appointments', records(D['appointments']), 'appointments')
-    body += section('Publications & working papers', ''.join(paper(p) for p in D['papers']), 'papers')
-    body += section('Theses', records([
-        {'date':'2022–present', 'title':'PhD thesis (in progress)', 'place':'Florida State University', 'detail':'Advisor: Dr. Qi Feng'},
-        {'date':'2018–2020', 'title':'Modeling Credit Risk Driven by Mixed Fractional Brownian Motion', 'place':'Master’s thesis · Sukkur IBA University', 'detail':''}
-    ]), 'theses')
+    body += section('Mentoring & academic service', records(D['service']), 'service')
+    body += section('Publications & preprints', ''.join(paper(p) for p in D['papers']), 'papers')
+    body += section('Theses', records(D['theses']), 'theses')
     body += section('Honors & awards', records(D['awards']), 'awards')
     body += section('Research & travel support', records(D['grants']), 'grants')
     body += section('Talks & presentations', records(D['talks']), 'talks')
     body += section('Summer & winter schools', records(D['schools'], True), 'schools')
     body += section('Workshops', records(D['workshops']), 'workshops')
-    body += section('Technical skills', '<p>Python · MATLAB · LaTeX · Microsoft Office</p>', 'skills')
+    body += section('Technical skills', '<p>Python · MATLAB · LaTeX · Microsoft Office (Word, PowerPoint, Excel)</p>', 'skills')
     shell('cv.html', 'Curriculum vitae', 'Academic CV of Munawar Ali: education, research, publications, teaching, honors, and presentations.', body, 'cv-page')
 
 

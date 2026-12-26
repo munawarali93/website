@@ -41,10 +41,10 @@ GitHub Pages automatically publishes the update after the deployment succeeds.
 ## Sources and editorial choices
 
 - Biography, course history, talks, awards, grants, schools, profile links, and the original photograph: [previous Google Site](https://sites.google.com/view/munawarali/homepage), reviewed October 6, 2026.
-- Education, appointments, research interests, technical skills, and workshops: the local CV PDF.
+- The local CV provided the original education, appointments, research interests, technical skills, and workshops. The December 2026 CV supplied the updated education dates, mentoring and service roles, JMM travel grant and presentation, and the [Volterra preprint](https://arxiv.org/abs/2611.31967).
 - KCAMS is the institution name explicitly confirmed by the owner. The original CV uses an older/different name.
 - Publication metadata was checked against arXiv and publisher records where available. The two 2024 articles list Javed Hussain before Munawar Ali, consistent with the Google Site and publication records.
 - The 2026 SLMath school dates follow the [official event page](https://www.slmath.org/summer-schools/1136): June 22–July 2.
 - The university email uses `ma22bm@fsu.edu`; this corrects the mismatched mail link on the previous site.
 - The public CV is an HTML page with print styles. The original PDF remains ignored and is not deployed; home address, personal phone number, and referees' contact details are not included in the public pages.
-- Dates and roles are a snapshot as of October 2026. Update `content.json` when appointments or teaching assignments change.
+- Dates and roles are a snapshot as of December 2026. Update `content.json` when appointments or teaching assignments change.

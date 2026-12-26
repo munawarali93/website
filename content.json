@@ -5,7 +5,7 @@
   "institution": "Florida State University",
   "office": "LOV-303",
   "lectureship": "Khairpur College of Agriculture and Management Sciences (KCAMS)",
-  "updated": "October 2026",
+  "updated": "December 2026",
   "profiles": [
     ["Google Scholar", "https://scholar.google.com/citations?user=u_UDW-AAAAAJ&hl=en"],
     ["GitHub", "https://github.com/munawarali93"],
@@ -13,18 +13,22 @@
     ["YouTube", "https://www.youtube.com/@reconstructingmathematics5739"]
   ],
   "interests": [
-    {"title": "Rough paths & signatures", "text": "Branched and Volterra signatures, algebraic structures of path signatures, and representations of non-Markovian dynamics."},
-    {"title": "Stochastic analysis", "text": "Stochastic differential and integral equations, noise estimation from observed trajectories, and mathematical finance."},
+    {"title": "Rough paths & signatures", "text": "Branched and Volterra signatures, the algebra of path signatures, approximation of path-dependent functionals, and representations of non-Markovian dynamics."},
+    {"title": "Stochastic analysis", "text": "Stochastic differential and integral equations, noise estimation from observed trajectories, numerical methods, stochastic control, and mathematical finance."},
     {"title": "Machine learning", "text": "Signature kernels, learning from irregular data, volatility modeling and calibration, and signature methods for optimal control."}
   ],
   "education": [
-    {"date": "2022–present", "title": "PhD in Mathematics", "place": "Florida State University, Tallahassee", "detail": "Financial Mathematics · Advisor: Dr. Qi Feng · GPA: 3.96/4.00"},
-    {"date": "2018–2020", "title": "MS / MPhil in Mathematics", "place": "Sukkur IBA University, Sukkur", "detail": "Gold medalist · GPA: 3.73/4.00"},
-    {"date": "2015–2017", "title": "MSc in Mathematics", "place": "Shah Abdul Latif University, Khairpur", "detail": "Gold medalist · GPA: 4.00/4.00"},
-    {"date": "2011–2014", "title": "BSc", "place": "Shah Abdul Latif University, Khairpur", "detail": "First division"}
+    {"date": "Aug 2022–present", "title": "PhD in Mathematics", "place": "Florida State University, Tallahassee", "detail": "Financial Mathematics · Expected July 2027 · Advisor: Dr. Qi Feng · GPA: 3.965/4.000"},
+    {"date": "Jan 2018–Jul 2020", "title": "MS / MPhil in Mathematics", "place": "Sukkur IBA University, Sukkur", "detail": "Gold medalist · GPA: 3.73/4.00"},
+    {"date": "Jan 2015–Apr 2017", "title": "MSc in Mathematics", "place": "Shah Abdul Latif University, Khairpur", "detail": "Gold medalist · GPA: 4.00/4.00"},
+    {"date": "Aug 2011–Oct 2014", "title": "BSc", "place": "Shah Abdul Latif University, Khairpur", "detail": "First division"}
+  ],
+  "theses": [
+    {"date": "2022–present", "title": "PhD thesis (in progress)", "place": "Florida State University", "detail": "Advisor: Dr. Qi Feng · Expected completion in July 2027"},
+    {"date": "2018–2020", "title": "Modeling Credit Risk Driven by Mixed Fractional Brownian Motion", "place": "Master’s thesis · Sukkur IBA University", "detail": ""}
   ],
   "papers": [
-    {"year": "2026", "type": "Working paper", "title": "The Generalized Volterra Signature", "authors": "Munawar Ali, Qi Feng, and Samy Tindel", "venue": "Work in progress", "url": ""},
+    {"year": "2026", "type": "Preprint", "title": "The Generalized Volterra Signature", "authors": "Munawar Ali, Qi Feng, and Samy Tindel", "venue": "arXiv:2611.31967", "url": "https://arxiv.org/abs/2611.31967", "summary": "We extend path signatures to describe systems with memory and prove a universal approximation theorem for geometric Volterra signatures."},
     {"year": "2026", "type": "Preprint", "title": "Branched Signature Kernel Solvers for ODEs with Rough Single-Trajectory Signals", "authors": "Munawar Ali, Qi Feng, Charlie Pyle, and George Xu", "venue": "arXiv:2605.25826", "url": "https://arxiv.org/abs/2605.25826", "summary": "A kernel approach to solving differential equations when the forcing is known through just one observed, potentially rough trajectory."},
     {"year": "2025", "type": "Preprint", "title": "Branched Signature Model", "authors": "Munawar Ali and Qi Feng", "venue": "arXiv:2511.00018", "url": "https://arxiv.org/abs/2511.00018", "summary": "A framework for learning with branched signatures, connecting their approximation properties to geometric signatures of extended paths."},
     {"year": "2025", "type": "Preprint", "title": "Noise Estimation of SDE from a Single Data Trajectory", "authors": "Munawar Ali, Purba Das, Qi Feng, Liyao Gao, and Guang Lin", "venue": "arXiv:2509.25484", "url": "https://arxiv.org/abs/2509.25484", "summary": "Recovering stochastic dynamics and noise from a single observed path without assuming stationarity or ergodicity."},
@@ -43,10 +47,14 @@
     {"term": "Fall 2023", "code": "MAP 2302 · Sections 0003, 0004", "title": "Ordinary Differential Equations", "role": "Grader"}
   ],
   "appointments": [
-    {"date": "Aug 2023–present", "title": "Graduate Teaching Assistant, Grader & Instructor of Record", "place": "Florida State University, Tallahassee", "detail": "Calculus I, II, and III; applied linear algebra; ordinary differential equations."},
+    {"date": "Aug 2023–present", "title": "Graduate Teaching Assistant, Grader & Instructor of Record", "place": "Florida State University, Tallahassee", "detail": "Instructor of record for Calculus I, II, and III. Grader for Applied Linear Algebra I and Ordinary Differential Equations."},
     {"date": "Feb 2018–present", "title": "Lecturer in Mathematics", "place": "Khairpur College of Agriculture and Management Sciences (KCAMS)", "detail": "Currently on study leave. Courses taught include linear algebra and calculus, differential equations, series solutions and integral transforms, numerical analysis, and applied engineering statistics."},
     {"date": "Nov 2017–Feb 2018", "title": "Lecturer in Mathematics", "place": "IBA Community College, Ubauro, Sindh, Pakistan", "detail": ""},
-    {"date": "Dec 2016–Nov 2017", "title": "Lecturer in Mathematics", "place": "Pak-Turk International Schools and Colleges, Khairpur Campus", "detail": ""}
+    {"date": "Dec 2016–Nov 2017", "title": "Lecturer in Mathematics", "place": "Pak-Turk International Schools and Colleges, Khairpur Campus, Sindh, Pakistan", "detail": ""}
+  ],
+  "service": [
+    {"date": "Current", "title": "Directed Reading Program mentor", "place": "Florida State University", "detail": "I mentor undergraduates as they study how to generate time series using signature methods. We pair mathematical reading with computational experiments."},
+    {"date": "Current", "title": "Graduate student seminar co-organizer", "place": "Florida State University", "detail": "I coordinate speakers and share seminar announcements with graduate students."}
   ],
   "awards": [
     {"date": "2026 & 2025", "title": "Bettye Anne Busbee Case Graduate Fellowship", "place": "Florida State University", "detail": "Recognition of outstanding graduate achievement in mathematics."},
@@ -57,6 +65,7 @@
     {"date": "2017", "title": "Gold Medal, MSc Mathematics", "place": "Shah Abdul Latif University, Khairpur", "detail": ""}
   ],
   "talks": [
+    {"date": "Jan 12–15, 2027", "title": "The Generalized Volterra Signature", "place": "Joint Mathematics Meetings (JMM 2027)", "detail": "Chicago, USA", "kind": "Forthcoming presentation", "url": "https://meetings.ams.org/math/jmm2027/meetingapp.cgi/Home/0"},
     {"date": "Oct 2–3, 2026", "title": "The Generalized Volterra Signature", "place": "10th Eastern Conference on Mathematical Finance (ECMF-10)", "detail": "Johns Hopkins University · Baltimore, USA", "kind": "Poster presentation", "url": "https://sites.google.com/view/ecmf10jhu/home"},
     {"date": "May 22–23, 2026", "title": "Branched Signature Model", "place": "5th International Conference on Computing, Mathematics and Engineering Technologies (iCoMET 2026)", "detail": "Sukkur IBA University · Sukkur, Pakistan", "kind": "Conference talk", "url": "https://icomet.iba-suk.edu.pk/"},
     {"date": "Apr 3–4, 2026", "title": "Noise Estimation of SDE from a Single Data Trajectory", "place": "4th Southeast Applied and Computational Mathematics Student Workshop", "detail": "Emory University · Atlanta, USA", "kind": "Workshop talk", "url": "https://www.math.emory.edu/~yxi26/ACM26/index.html"},
@@ -65,7 +74,8 @@
     {"date": "Jan 29–30, 2020", "title": "Credit Risk Structural Models Driven by Mixed Fractional Brownian Motion", "place": "3rd International Conference on Computing, Mathematics and Engineering Technologies (iCoMET 2020)", "detail": "Sukkur IBA University · Sukkur, Pakistan", "kind": "Conference talk", "url": "https://icomet.iba-suk.edu.pk/past_events/"}
   ],
   "grants": [
-    {"date": "2026", "title": "AMS Graduate Student Travel Grant", "place": "American Mathematical Society", "detail": "Support for participation in the International Congress of Mathematicians (ICM 2026), Philadelphia, USA."},
+    {"date": "2026", "title": "AMS Graduate Student Travel Grant · JMM 2027", "place": "American Mathematical Society", "detail": "Support for my presentation of “The Generalized Volterra Signature” at the Joint Mathematics Meetings in Chicago, January 12–15, 2027."},
+    {"date": "2026", "title": "AMS Graduate Student Travel Grant · ICM 2026", "place": "American Mathematical Society", "detail": "Support for participation in the International Congress of Mathematicians (ICM 2026), Philadelphia, USA."},
     {"date": "2022–2027", "title": "Fulbright–HEC PhD Scholarship", "place": "Florida State University", "detail": "Support for doctoral studies in mathematics in the United States."}
   ],
   "schools": [
