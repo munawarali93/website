@@ -1,0 +1,132 @@
+/* Typography, navigation and colors are shared with the personal site. */
+.seminar-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  padding: 52px 0;
+  border-bottom: 1px solid var(--line);
+}
+.seminar-intro h1 { font-size: clamp(44px, 4.6vw, 59px); margin-bottom: 18px; }
+.seminar-intro img { width: 31%; height: auto; }
+.seminar-intro .lead { max-width: 610px; color: var(--body); font-size: 18px; margin: 0; }
+.archive-link { display: inline-block; margin-top: 20px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.archive-link span { margin-left: 6px; }
+.archive-link:hover { text-decoration: underline; }
+.seminar-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(250px, 1fr);
+  gap: clamp(40px, 6vw, 84px);
+  margin: 44px 0 72px;
+}
+.seminar-columns h2 { margin-bottom: 10px; }
+.seminar-columns aside {
+  align-self: start;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(24px, 3.5vw, 50px);
+  font-size: 16px;
+}
+.seminar-columns aside h2 { font-size: 27px; margin: 4px 0 16px; }
+.seminar-columns aside p { color: var(--body); margin-bottom: 10px; }
+.seminar-columns aside section + section { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 26px; }
+.organizers { padding: 0; margin: 0; list-style: none; }
+.organizers li + li { margin-top: 7px; }
+.seminar-columns dl { margin: 0; }
+.seminar-columns dt { margin: 22px 0 4px; color: var(--accent); font-size: 14px; font-weight: 600; }
+.seminar-columns dd { margin: 0; }
+.meeting { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+.sessions { min-width: 0; table-layout: fixed; font-size: 16px; }
+.sessions th, .sessions td { padding: 13px 18px; }
+.sessions th:first-child { width: 168px; }
+.sessions tbody th { white-space: normal; font-variant-numeric: tabular-nums; font-size: 15px; }
+.sessions td { overflow-wrap: anywhere; color: var(--muted); }
+.sessions td strong, .event { color: var(--ink); }
+.session-note { display: block; font-size: 14px; }
+details[id] { scroll-margin-top: 18px; }
+summary { cursor: pointer; }
+summary:focus-visible, #query:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.term { border-top: 1px solid var(--line); }
+.term:last-of-type { border-bottom: 1px solid var(--line); }
+.term > summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  padding: 16px 2px;
+  font: 24px/1.4 var(--serif);
+}
+.term > summary::-webkit-details-marker { display: none; }
+.term > summary::after {
+  content: '+';
+  margin-left: auto;
+  font: 24px/1 sans-serif;
+  color: var(--link);
+}
+.term[open] > summary::after { content: '−'; }
+.term > summary span { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); }
+.filtering ~ .term > summary span { display: none; }
+.term[open] { padding-bottom: 32px; }
+.term[open] > summary, summary:hover { color: var(--link); }
+.talk-title { margin: 4px 0; color: var(--ink); font: 20px/1.4 var(--serif); }
+.abstract summary { color: var(--link); font-size: 15px; font-weight: 600; padding: 5px 0; }
+.abstract summary:hover { text-decoration: underline; }
+.abstract p { margin: 8px 0; color: var(--body); line-height: 1.75; }
+#archive-search { margin-bottom: 28px; }
+#archive-search label { font-size: 16px; font-weight: 600; }
+#query {
+  margin: 8px 0 0;
+  width: 100%;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  font: inherit;
+  padding: 10px 14px;
+  background: white;
+  color: var(--ink);
+}
+#query::placeholder { color: var(--muted); }
+#matches { margin: 8px 0 0; font-size: 15px; color: var(--body); }
+.seminar-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 42px 0; gap: 16px; font-size: 15px; }
+.seminar-footer p { margin: 6px 0 0; color: var(--muted); }
+@media (min-width: 870px) and (max-width: 1050px) {
+  .seminar .header-inner { flex-wrap: nowrap; padding: 14px 0; }
+  .seminar .main-navigation { width: auto; gap: 16px; }
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .seminar-intro img { width: 28%; }
+}
+@media (max-width: 940px) {
+  .seminar-columns { grid-template-columns: minmax(0, 1fr); }
+  .seminar-columns aside { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 30px 0 0; border-left: none; border-top: 1px solid var(--line); }
+  .seminar-columns aside section + section { padding: 0; margin: 0; border: 0; }
+}
+@media (max-width: 740px) {
+  .seminar .main-navigation { grid-template-columns: 1fr 1.3fr; }
+  .seminar-intro { padding: 36px 0; }
+  .seminar-intro img { display: none; }
+  .seminar-intro .lead { font-size: 17px; }
+  .seminar-columns { margin: 32px 0 46px; }
+  .seminar-columns aside { grid-template-columns: 1fr; gap: 26px; }
+  .seminar-columns h2 { font-size: 27px; }
+  .sessions th, .sessions td { padding: 12px 8px; }
+  .sessions th:first-child { width: 34%; max-width: 140px; }
+  .sessions tbody th { font-size: 14px; }
+  .term > summary { font-size: 22px; gap: 12px; }
+  .term > summary span { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  /* Room for a full abstract without horizontal scrolling. */
+  .term .sessions, .term .sessions tbody, .term .sessions tr,
+  .term .sessions th, .term .sessions td { display: block; }
+  .term .sessions thead { position: absolute; clip-path: inset(50%); }
+  .term .sessions tbody th { padding: 14px 0 0; border-bottom: 0; width: auto; max-width: none; }
+  .term .sessions td { padding: 4px 0 14px; }
+}
+@media print {
+  .seminar-intro img, #archive-search, .archive-link { display: none; }
+  .seminar-intro { padding: 0 0 16px; }
+  .seminar-intro h1 { font-size: 24pt; }
+  .seminar-columns { display: block; margin: 16px 0; }
+  .sessions th, .sessions td { padding: 4px 8px; font-size: 10pt; }
+  .sessions tr { break-inside: avoid; }
+  .seminar-columns aside { margin-top: 18px; padding: 0; border: none; }
+}

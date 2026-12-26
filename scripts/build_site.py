@@ -2,12 +2,13 @@
 import json
 from html import escape
 from pathlib import Path
+from build_gss import build_seminar
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'content.json').read_text())
 BASE = 'https://munawarali93.github.io/website/'
 NAV = [('index.html', 'About'), ('publications.html', 'Publications'),
-       ('teaching.html', 'Teaching'), ('talks.html', 'Talks'),
+       ('teaching.html', 'Teaching'), ('talks.html', 'Talks'), ('gss/', 'Seminar'),
        ('awards.html', 'Awards'), ('grants.html', 'Grants'),
        ('schools.html', 'Schools'), ('cv.html', 'CV')]
 
@@ -120,7 +121,7 @@ def home():
       <div><p class="eyebrow">A brief introduction</p><h2 id="about-heading">About me</h2></div>
       <div class="prose"><p>I am a PhD candidate in Financial Mathematics at Florida State University, working with Dr. Qi Feng. I expect to complete my PhD in July 2027. My research sits at the intersection of stochastic analysis, rough path theory, and machine learning, with an emphasis on signature methods for irregular data and stochastic dynamics.</p>
       <p>I am also a Lecturer in Mathematics at {e(D['lectureship'])}, currently on study leave. Before joining FSU, I completed my MS in Mathematics at Sukkur IBA University and my BSc and MSc at Shah Abdul Latif University, Khairpur.</p>
-      <p>At FSU, I teach calculus and have supported courses in linear algebra and differential equations. I also <a href="teaching.html#service">mentor undergraduates</a> in the Directed Reading Program and co-organize a graduate student seminar. I enjoy the connections between abstract mathematics, computation, and applications.</p></div>
+      <p>At FSU, I teach calculus and have supported courses in linear algebra and differential equations. I also <a href="teaching.html#service">mentor undergraduates</a> in the Directed Reading Program and co-organize the <a href="gss/">Graduate Student Seminar</a>. I enjoy the connections between abstract mathematics, computation, and applications.</p></div>
     </section>
     <section class="research-themes" aria-labelledby="interests-heading"><div class="section-heading"><h2 id="interests-heading">Research interests</h2><span class="section-note">Theory & applications</span></div><div class="interest-grid">{interests}</div></section>
     <section class="selected-research" aria-labelledby="selected-heading"><div class="section-heading"><h2 id="selected-heading">Selected research</h2><a class="text-link" href="publications.html">All publications <span aria-hidden="true">→</span></a></div>{selected}</section>
@@ -188,4 +189,5 @@ if __name__ == '__main__':
     listing('grants.html', 'Grants & support', 'Funding for doctoral studies and participation in the mathematical community.', 'Research support', D['grants'])
     listing('schools.html', 'Schools & workshops', 'Summer and winter schools in stochastic analysis, scientific machine learning, and mathematical finance.', 'Continuing study', D['schools'], section('Workshops', records(D['workshops']), 'workshops'), True)
     cv()
-    print('Generated 8 static academic pages.')
+    build_seminar(ROOT / 'gss', BASE + 'gss/', D['email'])
+    print('Generated 8 academic pages and 2 seminar pages.')

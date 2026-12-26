@@ -7,7 +7,7 @@ An accessible, responsive academic website built with static HTML, CSS, and a sm
 
 ## Pages
 
-About, Publications, Teaching, Talks, Awards, Grants, Schools, and a printable Curriculum Vitae. All page content and navigation are available without JavaScript. JavaScript enhances the mobile menu and adds the CV print button.
+About, Publications, Teaching, Talks, Awards, Grants, Schools, a printable Curriculum Vitae, and the [Graduate Student Seminar](gss/index.html) with its [semester archive](gss/archive.html). All page content and navigation are available without JavaScript. JavaScript enhances the mobile menu, adds the CV print button, and enables seminar searches.
 
 ## Edit content
 
@@ -18,6 +18,14 @@ python3 scripts/build_site.py
 ```
 
 The generated HTML is committed, so hosting needs no Python runtime, package installation, or build step. Edit `styles.css` for visual changes and `site.js` for interactions. Local assets use relative paths so the site works under `/website/`.
+
+### Graduate Student Seminar
+
+Edit `gss/schedule.json` and run the same build command. The first semester appears at `/website/gss/`. The remaining semesters appear in the archive, newest first. To start another semester, insert it at the top. Set the meeting details and organizers there. Add verified organizer links in `PROFILES` in `scripts/build_gss.py`.
+
+Each session has an ISO date. Add `speaker`, `title`, and `abstract` as they become available. Use `event` for a closure or a special meeting and `note` for a time or room change. A week can include an `end` date and a `preferred` weekday. Only entries with an abstract display the expandable control.
+
+The [FSU Spring 2027 calendar](https://www.registrar.fsu.edu/spring-2027-academic-calendar) sets the term dates. The four schedules for Spring 2025 through Fall 2026 came from the organizers’ Word files. Earlier dates and abstracts came from the [Munawar Ali](https://www.math.fsu.edu/~mali/gss.html) and [Heba Bou KaedBey](https://math.fsu.edu/~hboukaed/gss.html) FSU archives. The latter has the complete [Fall 2024 talk details](https://math.fsu.edu/~hboukaed/gsstalks.html).
 
 ## Preview locally
 
@@ -31,7 +39,7 @@ Visit <http://localhost:8000>. Stop the server with Ctrl+C.
 
 ```sh
 python3 scripts/build_site.py
-git add content.json scripts/build_site.py *.html styles.css site.js favicon.svg assets README.md
+git add content.json scripts/build_site.py scripts/build_gss.py *.html styles.css site.js favicon.svg assets gss README.md
 git commit -m "Update academic website"
 git push origin main
 ```

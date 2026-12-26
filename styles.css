@@ -161,7 +161,7 @@ tbody th { color: var(--accent); white-space: nowrap; }
   .brand { font-size: 24px; }
   .brand span { font-size: 8px; letter-spacing: 0.07em; }
   .menu-toggle { display: inline-flex; font-size: 13px; }
-  .main-navigation { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 14px; padding-top: 10px; }
+  .main-navigation { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 14px; padding-top: 10px; }
   .has-js .main-navigation { display: none; }
   .has-js .main-navigation.is-open { display: grid; }
   .main-navigation a { font-size: 13px; width: fit-content; }
@@ -193,7 +193,7 @@ tbody th { color: var(--accent); white-space: nowrap; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
   .footer-profiles { grid-template-columns: 1fr; }
 }
-@media (max-width: 400px) {
+@media (max-width: 320px) {
   .main-navigation { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 360px) {
