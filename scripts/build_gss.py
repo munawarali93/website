@@ -70,7 +70,7 @@ def current_page(term, email):
       <div>
         <p class="eyebrow">{e(term["semester"])}</p>
         <h1>Graduate Student Seminar<span class="name-period">.</span></h1>
-        <p class="lead">Graduate students in FSU’s Department of Mathematics present their research and give introductory talks for their peers.</p>
+        <p class="lead">Graduate students in FSU’s Department of Mathematics present their research and give introductory talks in a low-pressure setting.</p>
         <a class="archive-link" href="archive.html">Previous semesters <span aria-hidden="true">→</span></a>
       </div>
       <img src="surface.svg" width="360" height="220" alt="">
